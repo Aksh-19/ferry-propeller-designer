@@ -31,3 +31,5 @@ Begin Phase 1 by
 locating the original Wageningen B-series thrust and torque coefficient
 tables. Record the source, table/page, coefficient conventions, valid
 ranges and redistribution terms before transcribing values.
+
+Phase 1 checkpoint: See docs/phase1_trial_propeller.md for the verified thrust balance and preliminary RPM, torque and power estimates. Next: choose the continuous motor limits and leg durations.
