@@ -1,0 +1,29 @@
+﻿# Project status
+
+## Phase 0 | Windows setup
+
+- Initial GitHub commit verified from Windows: edcb730218b0f737d0439e8acee7af6a7099237a.
+  Local main and remote HEAD matched. The working tree was clean.
+- Windows PowerShell 5.1.26100.10068, Git 2.50.1.windows.1, Python 3.11.9.
+- Local environment check passed. The executable was inside the repository's
+  .venv, sys.prefix differed from sys.base_prefix, and pip 24.0 resolved inside
+  that environment. Git ignored .venv/pyvenv.cfg and reported a clean tree.
+- Hardware reported by Windows: Intel Core Ultra 7 155H, 15.4 GiB RAM,
+  395.2 GiB free on C: at setup.
+- Decisions: public repository, MIT for original code, standard-library-only
+  Phase 0. Numerical MVP through Phase 4 before CAD and CFD.
+- Ansys installation is deferred until university Wi-Fi is available.
+  Fluent version and license checkout remain unverified.
+
+## Data and open decisions
+
+The roadmap lists candidate references. No coefficient table or resistance
+dataset has been acquired or verified. Propeller area ratio, hull scale,
+shaft arrangement, route speeds and motor envelope remain open.
+
+## Resume here
+
+Verify the setup commit from a fresh Windows clone. Then begin Phase 1 by
+locating the original Wageningen B-series thrust and torque coefficient
+tables. Record the source, table/page, coefficient conventions, valid
+ranges and redistribution terms before transcribing values.
