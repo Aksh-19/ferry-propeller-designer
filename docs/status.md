@@ -23,7 +23,11 @@ shaft arrangement, route speeds and motor envelope remain open.
 
 ## Resume here
 
-Verify the setup commit from a fresh Windows clone. Then begin Phase 1 by
+Phase 0 passed on Windows at setup commit 7cd82129fbf23f2711725ef39d178e787caca8ec.
+A fresh clone of GitHub main matched that commit. Python 3.11.9 recreated
+the virtual environment, the README check passed, and the clone stayed clean.
+
+Begin Phase 1 by
 locating the original Wageningen B-series thrust and torque coefficient
 tables. Record the source, table/page, coefficient conventions, valid
 ranges and redistribution terms before transcribing values.
