@@ -33,3 +33,5 @@ tables. Record the source, table/page, coefficient conventions, valid
 ranges and redistribution terms before transcribing values.
 
 Phase 1 checkpoint: See docs/phase1_trial_propeller.md for the verified thrust balance and preliminary RPM, torque and power estimates. Next: choose the continuous motor limits and leg durations.
+
+Phase 1 motor and crossing example recorded in docs/phase1_motor_and_crossing.md. Next: Phase 2 open-water calculator.
