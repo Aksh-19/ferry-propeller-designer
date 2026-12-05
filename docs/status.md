@@ -37,3 +37,5 @@ Phase 1 checkpoint: See docs/phase1_trial_propeller.md for the verified thrust b
 Phase 1 motor and crossing example recorded in docs/phase1_motor_and_crossing.md. Next: Phase 2 open-water calculator.
 
 Phase 2 calculator and Windows tests passed. See docs/phase2_open_water.md. Next: verify torque near both route operating points and check a second pitch ratio.
+
+Phase 2 route and second-pitch checks passed on Windows. See docs/phase2_route_verification.md. Next: Phase 3 RPM matching and motor limits.
