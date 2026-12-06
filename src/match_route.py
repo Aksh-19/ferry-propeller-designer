@@ -118,23 +118,9 @@ def match_route(case, diameter_m, pitch_ratio):
 
 
 def display(result):
-    print(f"B4-70 | {result['diameter_m']*1000:g} mm | P/D {result['pitch_ratio']:g}")
-    print("Per shaft: leg    target N  actual N    RPM     N m      W     vessel Wh")
-    for row in result["legs"]:
-        if "rpm" not in row:
-            print(row["name"], row["failures"][0])
-            continue
-        energy = "unavailable" if row["failures"] else f"{row['energy_Wh']:.4f}"
-        print(f"           {row['name']:7} {row['required_N']:7.4f} {row['achieved_N']:9.4f}"
-              f" {row['rpm']:7.1f} {row['torque_Nm']:8.5f} {row['power_W']:6.2f}   {energy}")
-        m = row["margins"]
-        print(f"  Remaining: {m['rpm']:+.1f} RPM, {m['torque_Nm']:+.5f} N m, {m['power_W']:+.2f} W")
-        if row["failures"]:
-            print("  Exceeded:", ", ".join(row["failures"]))
-    if result["feasible"]:
-        print(f"Vessel shaft energy: {result['total_Wh']:.4f} Wh ({result['total_kWh']:.7f} kWh)")
-    else:
-        print("Infeasible crossing. No energy score.")
+    from .terminal import display_route
+
+    display_route(result)
 
 
 if __name__ == "__main__":
