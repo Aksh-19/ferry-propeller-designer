@@ -41,3 +41,5 @@ Phase 2 calculator and Windows tests passed. See docs/phase2_open_water.md. Next
 Phase 2 route and second-pitch checks passed on Windows. See docs/phase2_route_verification.md. Next: Phase 3 RPM matching and motor limits.
 
 Phase 3 complete. RPM matching, motor feasibility and crossing energy implemented. 12 tests passed on Windows. See docs/phase3_matching.md. Next: Phase 4 optimization.
+
+Phase 4.1 complete. 25 candidates evaluated, 10 feasible. All 16 tests passed on Windows. Next: Module 4.2 energy optimization.
