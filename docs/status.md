@@ -43,3 +43,5 @@ Phase 2 route and second-pitch checks passed on Windows. See docs/phase2_route_v
 Phase 3 complete. RPM matching, motor feasibility and crossing energy implemented. 12 tests passed on Windows. See docs/phase3_matching.md. Next: Phase 4 optimization.
 
 Phase 4.1 complete. 25 candidates evaluated, 10 feasible. All 16 tests passed on Windows. Next: Module 4.2 energy optimization.
+
+Phase 4.2 complete. Both objectives selected 100 mm P/D 1.4. Torque headroom 0.30%. All 19 tests passed on Windows. Next: grid refinement and heatmaps.
