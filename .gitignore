@@ -224,3 +224,6 @@ __marimo__/
 
 # Generated optimisation results
 results/refinement/
+
+# Generated sensitivity results
+results/sensitivity/

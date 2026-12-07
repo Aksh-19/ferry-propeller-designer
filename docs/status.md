@@ -55,3 +55,14 @@ Phase 4.2 complete. Both objectives selected 100 mm P/D 1.4. Torque headroom 0.3
 - Pitch optimum remains at upper search boundary.
 - Next: Phase 4.4 sensitivity and robustness analysis.
 - See docs/phase4_3_refinement.md for details.
+
+## Phase 4.4 - Sensitivity and robustness analysis
+- Evaluated two fixed designs across 14 scenarios.
+- 100.2 mm torque overload threshold: +0.064% cruise resistance.
+- 94.5 mm torque overload threshold: +8.280% cruise resistance.
+- Smaller design offers greater torque reserve at 0.97% additional energy.
+- Both candidates retained for comparison.
+- 28 automated tests passed.
+- Motor limits and hull interaction remain provisional.
+- Next: Phase 4.5 numerical MVP consolidation.
+- See docs/phase4_4_sensitivity.md for detailed findings.
