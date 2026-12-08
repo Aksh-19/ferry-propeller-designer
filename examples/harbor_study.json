@@ -1,0 +1,19 @@
+{
+  "propulsion_case": "examples/delft372_propulsion.json",
+  "motor_per_shaft": {
+    "basis": "Illustrative torque sensitivity only",
+    "max_rpm": 1800,
+    "max_torque_Nm": 0.2,
+    "max_power_W": 25
+  },
+  "legs": [
+    {
+      "name": "harbor",
+      "duration_s": 150
+    },
+    {
+      "name": "cruise",
+      "duration_s": 30
+    }
+  ]
+}

@@ -233,3 +233,6 @@ results/designer/
 
 # Local experimental route configurations
 examples/my_trip.json
+
+# Generated route differentiation study
+results/route_study/

@@ -81,3 +81,17 @@ Phase 4.2 complete. Both objectives selected 100 mm P/D 1.4. Torque headroom 0.3
 - Model-scale hydrodynamic and motor assumptions remain provisional.
 - Next: Phase 5.1 CAD backend and STEP verification.
 - See docs/phase4_5_mvp.md for usage and limitations.
+
+## Phase 4.6 - Route differentiation study
+- Evaluated 225 operating scenarios at two grid resolutions.
+- 87 feasible scenarios on the finer grid.
+- Four scenarios produced different route and cruise winners.
+- Harbor-heavy example with 0.20 Nm motor:
+  Route optimum: 112.5 mm, P/D 1.4.
+  Cruise optimum: 120 mm, P/D 1.4.
+  Modelled energy savings: 0.154422%.
+- Original reference crossing savings remain zero.
+- Improvement is numerically repeatable but physically unverified.
+- 35 automated tests passed.
+- See docs/phase4_6_route_study.md for methodology.
+- Next: Phase 5.1 CAD backend and STEP verification.
