@@ -66,3 +66,18 @@ Phase 4.2 complete. Both objectives selected 100 mm P/D 1.4. Torque headroom 0.3
 - Motor limits and hull interaction remain provisional.
 - Next: Phase 4.5 numerical MVP consolidation.
 - See docs/phase4_4_sensitivity.md for detailed findings.
+
+## Phase 4.5 - Numerical MVP
+- Integrated numerical designer implemented.
+- Primary command: python -m src.designer
+- 6807 candidates evaluated, 3587 feasible.
+- Route optimum: 100.2 mm, P/D 1.4.
+- Alternative: 94.5 mm, P/D 1.4.
+- Crossing shaft energy: 1.303976 Wh.
+- Cruise baseline savings: 0%.
+- Undersized motor correctly returns no feasible design.
+- 32 automated tests passed.
+- Sensitivity analysis and machine-readable outputs integrated.
+- Model-scale hydrodynamic and motor assumptions remain provisional.
+- Next: Phase 5.1 CAD backend and STEP verification.
+- See docs/phase4_5_mvp.md for usage and limitations.

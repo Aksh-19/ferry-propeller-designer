@@ -227,3 +227,6 @@ results/refinement/
 
 # Generated sensitivity results
 results/sensitivity/
+
+# Generated numerical designer outputs
+results/designer/
