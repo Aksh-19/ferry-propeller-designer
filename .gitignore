@@ -230,3 +230,6 @@ results/sensitivity/
 
 # Generated numerical designer outputs
 results/designer/
+
+# Local experimental route configurations
+examples/my_trip.json
