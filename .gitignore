@@ -239,3 +239,7 @@ results/route_study/
 
 # Expanded propeller search outputs
 results/series/
+
+# CAD environment and generated geometry
+.venv-cad/
+results/cad/

@@ -111,3 +111,14 @@ Phase 4.2 complete. Both objectives selected 100 mm P/D 1.4. Torque headroom 0.3
 - Numerical scope frozen.
 - See docs/phase4_7_series.md for sources and caveats.
 - Next: Phase 5.1 CAD backend and STEP verification.
+
+## Phase 5.1 - CAD environment
+- Selected CadQuery 2.6.1 for parametric CAD generation.
+- Separate CAD environment: .venv-cad
+- Reference sleeve STEP export and reimport verified.
+- Dimensions: OD 30 mm, ID 10 mm, length 20 mm.
+- Volume: 12566.37061 mm3.
+- Four CAD tests passed.
+- Ansys import verification pending university access.
+- Phase 5 documentation will be consolidated at Phase 5.6.
+- Next: Phase 5.2 blade section geometry.
