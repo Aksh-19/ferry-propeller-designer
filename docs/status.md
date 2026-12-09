@@ -95,3 +95,19 @@ Phase 4.2 complete. Both objectives selected 100 mm P/D 1.4. Torque headroom 0.3
 - 35 automated tests passed.
 - See docs/phase4_6_route_study.md for methodology.
 - Next: Phase 5.1 CAD backend and STEP verification.
+
+## Phase 4.7 - Expanded geometric optimisation
+- Final numerical module before CAD.
+- Six Wageningen B-series configurations implemented.
+- Optimisation includes diameter, pitch ratio, blade count
+  and expanded blade area ratio.
+- 40842 geometries evaluated, 21813 feasible.
+- Default winner: B4-55, 100.6 mm, P/D 1.4.
+- Crossing shaft energy: 1.288747 Wh.
+- Modelled reduction relative to B4-70: 1.168%.
+- Original B4-70 reference retained.
+- 39 automated tests passed.
+- Phase 4.8 and 4.9 deferred as documented limitations.
+- Numerical scope frozen.
+- See docs/phase4_7_series.md for sources and caveats.
+- Next: Phase 5.1 CAD backend and STEP verification.

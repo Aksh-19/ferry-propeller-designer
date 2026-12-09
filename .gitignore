@@ -236,3 +236,6 @@ examples/my_trip.json
 
 # Generated route differentiation study
 results/route_study/
+
+# Expanded propeller search outputs
+results/series/
