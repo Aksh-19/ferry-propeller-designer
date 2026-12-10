@@ -143,3 +143,10 @@ Phase 4.2 complete. Both objectives selected 100 mm P/D 1.4. Torque headroom 0.3
 - Phase 5.2 edge assumptions and the interpolated 0.3R ordinate carry forward.
 - Ansys import pending. Next is Phase 5.4, lofting one blade per design.
 Phase 5.3 now exports a framework and a shaded STEP preview together for B4-55 and B4-70. All 11 CAD tests passed.
+
+## Phase 5.4 - Solid blade lofts
+- Generated B4-55 and B4-70 blades from the Phase 5.3 section coordinates.
+- Used the eight profiles from 0.2R to 0.9R, capped the root, and approximated the outer tip by tapering to a point at 1.0R.
+- Default STEP volumes: B4-55 1497.08 mm3 and B4-70 1882.93 mm3. Each reopened as one valid solid with one closed shell.
+- All 13 CAD tests passed. Ansys import pending.
+- Next: Phase 5.5, fit the hub and pattern four blades around the shaft.
