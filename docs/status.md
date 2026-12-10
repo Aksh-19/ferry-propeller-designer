@@ -122,3 +122,15 @@ Phase 4.2 complete. Both objectives selected 100 mm P/D 1.4. Torque headroom 0.3
 - Ansys import verification pending university access.
 - Phase 5 documentation will be consolidated at Phase 5.6.
 - Next: Phase 5.2 blade section geometry.
+
+## Phase 5.2 - Blade cross-sections
+- Implemented B4-55 and B4-70 section generation.
+- Geometry source: Carlton, Marine Propellers and Propulsion, Table 6.5.
+- Eight radial stations from 0.2R to 0.9R.
+- Generated 16 valid STEP preview solids.
+- Geometry inputs read from Phase 4.7 ranking.json.
+- Sharp edges assumed provisionally.
+- One suspect ordinate at 0.3R interpolated, see source code.
+- Preview extrusion of 0.5 mm for inspection only.
+- Eight CAD tests passed.
+- Next: Phase 5.3 radial positioning and blade twist.
