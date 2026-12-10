@@ -135,4 +135,11 @@ Phase 4.2 complete. Both objectives selected 100 mm P/D 1.4. Torque headroom 0.3
 - Eight CAD tests passed.
 - Next: Phase 5.3 radial positioning and blade twist.
 
+## Phase 5.3 - Blade twist and radial positioning
+- Wrapped eight B4-55 and eight B4-70 sections onto their station cylinders.
+- Used the UniTS B4 pitch distribution, 15 degrees aft rake and +Z forward.
+- Pitch angles decrease from 61.37 degrees at 0.2R to 26.34 degrees at 0.9R.
+- Both STEP files reopened with eight valid closed loops each. All 11 CAD tests passed.
+- Phase 5.2 edge assumptions and the interpolated 0.3R ordinate carry forward.
+- Ansys import pending. Next is Phase 5.4, lofting one blade per design.
 Phase 5.3 now exports a framework and a shaded STEP preview together for B4-55 and B4-70. All 11 CAD tests passed.
