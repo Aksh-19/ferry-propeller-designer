@@ -134,3 +134,5 @@ Phase 4.2 complete. Both objectives selected 100 mm P/D 1.4. Torque headroom 0.3
 - Preview extrusion of 0.5 mm for inspection only.
 - Eight CAD tests passed.
 - Next: Phase 5.3 radial positioning and blade twist.
+
+Phase 5.3 now exports a framework and a shaded STEP preview together for B4-55 and B4-70. All 11 CAD tests passed.
