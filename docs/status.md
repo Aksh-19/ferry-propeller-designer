@@ -150,3 +150,11 @@ Phase 5.3 now exports a framework and a shaded STEP preview together for B4-55 a
 - Default STEP volumes: B4-55 1497.08 mm3 and B4-70 1882.93 mm3. Each reopened as one valid solid with one closed shell.
 - All 13 CAD tests passed. Ansys import pending.
 - Next: Phase 5.5, fit the hub and pattern four blades around the shaft.
+
+## Phase 5.5 and 5.6
+
+- 5.5 completed: cylindrical hub and four-blade assembly for B4-55 and B4-70, exported as one valid closed solid each.
+- 5.6 completed: STEP geometry audit, dimensioned views and consolidated Phase 5 documentation.
+- Development verification: both propeller audits passed and all 19 CAD tests passed.
+- Pending: Ansys import confirmation and verification of the provisional section ordinate at r/R = 0.3.
+- Next: finish the remaining checks, then plan the versatility extensions.
