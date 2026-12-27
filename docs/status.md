@@ -165,3 +165,10 @@ Phase 5.3 now exports a framework and a shaded STEP preview together for B4-55 a
 - Verified the default route selects two B4-55 geometries and the harbor-heavy route exports a three-bladed B3-50 winner.
 - Development verification passed for all six family-best STEP exports, 22 CAD tests and 39 numerical tests.
 - Updated the collective Phase 5 document. Ansys import and the provisional section ordinate remain pending.
+
+## Guided terminal interface
+
+- Added a Windows launcher and an English menu for route entry, six-family selection, CAD generation, engineering studies and output browsing.
+- Custom crossings can be saved and reopened. Numerical work uses .venv and CAD uses .venv-cad.
+- Development verification: 42 tests passed. A custom harbor-heavy crossing selected B3-50 and produced an audited STEP.
+- Phase 5 CAD implementation is complete through 5.7. Ansys import and the provisional blade-section ordinate remain open.
