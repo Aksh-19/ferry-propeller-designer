@@ -34,7 +34,7 @@ def transform(row):
     result = []
     for g in sections(row):
         radius = g["radius_mm"]
-        pitch = nominal * PITCH_FRACTION[g["r_R"]]
+        pitch = nominal * (PITCH_FRACTION[g["r_R"]] if row["blades"] == 4 else 1.)
         beta = math.atan2(pitch, math.tau*radius)
         curves = {side:[position(x,y,radius,g["generator_mm"],beta) for x,y in g[side]]
                   for side in ("face","back")}

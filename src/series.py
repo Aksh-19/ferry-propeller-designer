@@ -53,7 +53,7 @@ def evaluate(case,terms,d,p):
     return energy,records
 
 
-def search(case,key,terms):
+def search(case,key,terms,collect=None):
     # Lattice indices preserve both endpoints and eliminate duplicate samples.
     low,high = min(case["diameters"]),max(case["diameters"])
     if low>=high:
@@ -70,6 +70,9 @@ def search(case,key,terms):
         d = low+(high-low)*u/800
         p = (600+v)/1000
         energy,legs = evaluate(case,terms,d,p)
+        if collect is not None:
+            for j in np.flatnonzero(np.isfinite(energy)):
+                collect((float(energy[j]), key, float(d[j]*1000), float(p[j])))
         passed += int(np.isfinite(energy).sum())
         i = int(energy.argmin())
         if not np.isfinite(energy[i]):

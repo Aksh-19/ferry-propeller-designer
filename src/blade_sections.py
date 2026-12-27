@@ -20,10 +20,19 @@ DEFAULT = ROOT/"results/series/delft372_crossing/ranking.json"
 NAMES = ("B4-55","B4-70")
 
 
+# Carlton, Table 6.5. Separate outline, generator and thickness-position
+# fractions for three blades. Rows correspond to r/R = 0.2 through 0.9.
+THREE_BLADE = ((1.633,.616,.350), (1.832,.611,.350), (2,.599,.350),
+               (2.120,.583,.355), (2.186,.558,.389), (2.168,.526,.442),
+               (2.127,.481,.478), (1.657,.400,.500))
+SUPPORTED = {"B3-50", "B3-65", *NAMES, "B5-60", "B5-75"}
+
+
 def sections(row):
     name = row["series"]
-    if name not in NAMES or row["blades"] != 4 or row["area_ratio"] != int(name[-2:])/100:
-        raise ValueError("Expected a consistent B4-55 or B4-70 ranking entry")
+    z = row["blades"]
+    if name not in SUPPORTED or z != int(name[1]) or row["area_ratio"] != int(name[-2:])/100:
+        raise ValueError("Expected a supported and consistent B-series design")
     if not row["best"]:
         raise ValueError(f"No feasible {name} in this ranking")
     d = row["best"]["diameter_mm"]
@@ -33,7 +42,14 @@ def sections(row):
     with (ROOT/"data/b4_sections.csv").open(encoding="utf8",newline="") as stream:
         for r in csv.DictReader(stream):
             rr,k,a,td,x,f,b = map(float,r.values())
-            c = k*d*row["area_ratio"]/4
+            # B_r decreases from .004 at 0.2R to .0005 at 0.9R.
+            td += (4-z)*(.005*(1-rr))
+            if z == 3:
+                index = round(10*rr)-2
+                old_b = (.350,.350,.351,.355,.389,.443,.479,.500)[index]
+                k,a,new_b = THREE_BLADE[index]
+                x = x*new_b/old_b if x <= old_b else new_b+(x-old_b)*(1-new_b)/(1-old_b)
+            c = k*d*row["area_ratio"]/z
             t = td*d
             g = groups.setdefault(rr,dict(r_R=rr,radius_mm=rr*d/2,chord_mm=c,
                 generator_mm=a*c,tmax_mm=t,face=[],back=[]))

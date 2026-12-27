@@ -158,3 +158,10 @@ Phase 5.3 now exports a framework and a shaded STEP preview together for B4-55 a
 - Development verification: both propeller audits passed and all 19 CAD tests passed.
 - Pending: Ansys import confirmation and verification of the provisional section ordinate at r/R = 0.3.
 - Next: finish the remaining checks, then plan the versatility extensions.
+
+## Phase 5.7 - Candidate CAD across all six optimizer families
+
+- Added route-to-CAD export for the overall winner, runner-up, any feasible sampled rank, each family winner, or a directly specified feasible design.
+- Verified the default route selects two B4-55 geometries and the harbor-heavy route exports a three-bladed B3-50 winner.
+- Development verification passed for all six family-best STEP exports, 22 CAD tests and 39 numerical tests.
+- Updated the collective Phase 5 document. Ansys import and the provisional section ordinate remain pending.

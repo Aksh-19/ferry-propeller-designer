@@ -122,14 +122,40 @@ For another generated ranking, pass `--ranking` to the section and twist command
 
 The normal CAD test suite contains 19 tests after this update. New checks cover STEP surface measurement, mirrored handedness, scale errors, stale design inputs and replacement of a prior passed status after a failed run. Existing tests cover the sleeve, sections, twist, loft and assembly scaling. The 19 tests passed in the development environment. Run the same command locally to verify the Windows installation.
 
-After the audit and tests succeed, commit the implementation and collective document.
+After the audit and tests succeed, apply the status update in the agreed delivery workflow below, then commit the implementation and documentation.
 
 ```powershell
-git add -- src/cad_audit.py cad_tests/test_cad_audit.py docs/phase5_cad.md
+git add -- src/cad_audit.py cad_tests/test_cad_audit.py docs/phase5_cad.md docs/status.md
 git diff --cached --stat
 git commit -m "Complete Phase 5.6 CAD audit and consolidate Phase 5 documentation"
 git push
 git status
+```
+
+## Agreed delivery workflow
+
+Every submodule delivery includes the complete PowerShell extraction and execution commands, verification, an update to docs/status.md, and commit/push commands. CAD uses the direct .venv-cad executable. One collective technical document is written at the end of each main phase. Status is updated at every submodule.
+
+The current docs/status.md remains in the Windows repository. Append the following update once to retain its earlier entries.
+
+```powershell
+Set-Location C:\Projects\ferry-propeller-designer
+
+@'
+
+## Phase 5.5 and 5.6 status update - 2026-12-11
+
+- 5.5 implementation complete. B4-55 and B4-70 each export as one valid, closed solid with a cylindrical hub and four blades.
+- 5.6 implementation complete. STEP audit, section checks, dimensioned views and the collective document docs/phase5_cad.md are delivered.
+- Last verified development check was 19 CAD tests passing and both default-case STEP audits passing. Windows verification follows the local run output.
+- Hub diameter is 0.21D with sharp blade junctions, recorded as a modelling assumption.
+- Pending Phase 5 exit checks are Ansys import confirmation and verification of the provisional r/R = 0.3 section ordinate.
+- Next action is to resolve those exit checks, then agree the additional phases for versatility.
+- Delivery workflow for every submodule includes the full PowerShell commands, verification, docs/status.md update, commit and push. Use .venv-cad/Scripts/python.exe directly for CAD. Keep one collective technical document per main phase.
+'@ | Add-Content -Path .\docs\status.md -Encoding UTF8
+
+$phase5Commit = git rev-parse --short HEAD
+Add-Content -Path .\docs\status.md -Value "- Checkout before this status update $phase5Commit" -Encoding UTF8
 ```
 
 ## Remaining checks for the Phase 5 exit
@@ -148,3 +174,25 @@ For the Ansys check, the measured tip-to-tip diameters should be 100.6 mm and 10
 The section source and local transcription rules are recorded in `src/blade_sections.py`. The remote Carlton PDF could not be reopened during the 5.6 review, so its provisional ordinate remains unresolved. [Carlton, Marine Propellers and Propulsion, Table 6.5](https://cembercikutuphanesi.biz.tr/propeller/Marine%20Propellers%20and%20propulsion%20%28CARLTON%29%20.pdf#page=127)
 
 The pitch distribution is attributed in `src/blade_twist.py` to the B4 drawing on PDF page 19 of the University of Trieste lecture. [Elica Isolata, Paolo Frandoli](https://moodle2.units.it/pluginfile.php/502431/mod_resource/content/0/cap_06%20Elica%20isolata.pdf#page=19)
+
+## 5.7 — Export any feasible candidate from the six-family search
+
+Use `src.candidate_cad` as the CAD entry point for new cases. It reads the route case, runs the existing Phase 4.7 search across B3-50, B3-65, B4-55, B4-70, B5-60 and B5-75, and retains feasible individuals across the sampled diameter and pitch combinations. The original Phase 5.1–5.6 commands above reproduce the historical B4 comparison.
+
+With no selection flags it exports the two lowest-energy sampled designs, or one when only one feasible candidate exists. Rank counts individual geometries, so both can belong to the same family. Ties use blade count, area ratio, diameter and pitch as secondary ordering keys. A no-feasible result ends with an explanatory message. An explicit design inside the case diameter envelope and P/D interval 0.6–1.4 is evaluated directly on every leg, even if it fell between the search samples.
+
+From the project root, run one of these commands depending on which exports you want.
+
+~~~powershell
+.\.venv-cad\Scripts\python.exe -m src.candidate_cad
+.\.venv-cad\Scripts\python.exe -m src.candidate_cad --rank 3
+.\.venv-cad\Scripts\python.exe -m src.candidate_cad --family-bests
+.\.venv-cad\Scripts\python.exe -m src.candidate_cad --design B5-60 98.9 1.4
+.\.venv-cad\Scripts\python.exe -m src.candidate_cad --case examples/harbor_study.json --rank 1
+~~~
+
+Each successful run publishes a fresh folder inside `results/cad/candidates/<case>`. Its selection record contains the input operating conditions, family, diameter, pitch, energy and leg results. Each design has flat section coordinates, twisted station coordinates and wires, a single-blade STEP, a full propeller STEP, dimensions and the reopened STEP audit. This command generates from the case directly and works without a previously exported ranking or companion family.
+
+**Geometry.** The generator uses the three-bladed outline, generator location and maximum-thickness location for B3. B4 and B5 use the shared four-to-seven-blade outline. At each station thickness follows t/D = Aᵣ − ZBᵣ. B3 and B5 have constant face pitch. B4 retains its reduced root pitch. The Z blades are spaced at 360°/Z. For odd Z the measured diameter is twice the tip radius about the shaft. Bounding-box spans can be smaller than the swept diameter. The audit checks each expected tip and samples ten surface points for each of four stations on each blade. Geometry source: Carlton, Table 6.5, [Geometry of the Wageningen B-Screw Series](https://www.sciencedirect.com/topics/engineering/propeller-series).
+
+The assumed cylindrical hub, root junction, sharp edges, point tip and provisional section ordinate in the earlier Phase 5 record still apply. CAD coverage applies to the six families offered by this optimizer. The planned Fluent comparison can use the existing selected propellers.

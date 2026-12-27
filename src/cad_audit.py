@@ -36,9 +36,9 @@ def nearest_point(surface, point):
     return distance.Value(), (p.X(), p.Y(), p.Z())
 
 
-def measure_section(surface, station, profile, nominal_pitch, angle, tolerance):
+def measure_section(surface, station, profile, nominal_pitch, angle, tolerance, blades=4):
     radius = profile["radius_mm"]
-    expected_pitch = nominal_pitch * PITCH_FRACTION[profile["r_R"]]
+    expected_pitch = nominal_pitch * (PITCH_FRACTION[profile["r_R"]] if blades == 4 else 1.)
     beta = math.atan2(expected_pitch, math.tau * radius)
     co, si = math.cos(angle), math.sin(angle)
     max_distance = 0.0
@@ -93,16 +93,19 @@ def inspect_shape(shape, row, framework, assembly):
         for key in ("diameter_mm", "pitch_ratio"):
             require_close(f"Input design {key}", source[key], design[key], 1e-10)
     box = shape.BoundingBox()
-    for label, measured in (("X diameter", box.xlen), ("Y diameter", box.ylen)):
-        require_close(label, measured, diameter, tolerance)
-    require_close("X centre", (box.xmin+box.xmax)/2, 0, tolerance)
-    require_close("Y centre", (box.ymin+box.ymax)/2, 0, tolerance)
+    count = row["blades"]
+    angles = [i*math.tau/count for i in range(count)]
+    if count == 4:
+        require_close("X diameter", box.xlen, diameter, tolerance)
+        require_close("Y diameter", box.ylen, diameter, tolerance)
+        require_close("X centre", (box.xmin+box.xmax)/2, 0, tolerance)
+        require_close("Y centre", (box.ymin+box.ymax)/2, 0, tolerance)
     require_close("Volume versus assembly record", shape.Volume(), assembly["volume_mm3"],
                   assembly["volume_mm3"]*1e-5)
     tips = [v for v in shape.Vertices() if abs(math.hypot(v.X, v.Y)-diameter/2) <= tolerance]
-    if len(tips) != 4:
-        raise ValueError(f"Expected four tip vertices, found {len(tips)}")
-    for angle in (0, math.pi/2, math.pi, 3*math.pi/2):
+    if len(tips) != count:
+        raise ValueError(f"Expected {count} tip vertices, found {len(tips)}")
+    for angle in angles:
         expected = cq.Vector(diameter/2*math.cos(angle), diameter/2*math.sin(angle),
                              -diameter/2*math.tan(RAKE))
         require_close("Tip position", min((v.Center()-expected).Length for v in tips), 0, tolerance)
@@ -122,13 +125,14 @@ def inspect_shape(shape, row, framework, assembly):
     for profile in sections(row):
         if profile["r_R"] in STATIONS:
             station = station_map[profile["r_R"]]
-            for angle in (0, math.pi/2, math.pi, 3*math.pi/2):
-                measurements.append(measure_section(surface, station, profile, pitch, angle, tolerance))
+            for angle in angles:
+                measurements.append(measure_section(surface, station, profile, pitch, angle, tolerance, count))
     return dict(status="passed", design=design, length_unit="mm", solids=1, closed_shells=1,
+                swept_diameter_mm=2*max(math.hypot(v.X,v.Y) for v in tips),
                 blade_tip_count=len(tips), diameter_x_mm=box.xlen, diameter_y_mm=box.ylen,
                 volume_mm3=shape.Volume(), hub_diameter_mm=.21*diameter,
                 hub_length_mm=assembly["hub_length_mm"], coordinate_tolerance_mm=tolerance,
-                sampled_surface_points=160,
+                sampled_surface_points=10*len(measurements),
                 max_surface_distance_mm=max(m["max_surface_distance_mm"] for m in measurements),
                 pitch_sign="positive dz/dtheta after removing inner-section ordinate offset",
                 sections=measurements)
@@ -157,6 +161,7 @@ def dimensioned_view(shape, name, result, path):
         ax.spines[["top", "right"]].set_visible(False)
     front = axes[0]
     front.set_title("Axial view, looking along -Z")
+    front.add_patch(plt.Circle((0,0), radius, fill=False, lw=.65, ls=":", color=".5"))
     y = -radius-.10*diameter
     front.annotate("", (-radius, y), (radius, y), arrowprops=dict(arrowstyle="<->", color="#24384b"))
     for x in (-radius, radius):
@@ -168,7 +173,7 @@ def dimensioned_view(shape, name, result, path):
                    fontsize=9, arrowprops=dict(arrowstyle="->", color="#24384b"))
     axes[1].set_title("Side view, +Z forward")
     station = next(m for m in result["sections"] if m["r_R"] == .7 and m["blade_angle_deg"] == 0)
-    text = (f"4 blades at 90° spacing\nP/D = {result['design']['pitch_ratio']:.3f}\n"
+    text = (f"{result['blade_tip_count']} blades at {360/result['blade_tip_count']:g}° spacing\nP/D = {result['design']['pitch_ratio']:.3f}\n"
             f"Pitch at 0.7R = {station['pitch_measured_mm']:.3f} mm\n"
             f"Expanded chord at 0.7R = {station['chord_measured_mm']:.3f} mm\n"
             f"Hub length = {result['hub_length_mm']:.3f} mm\nRake = 15° aft")

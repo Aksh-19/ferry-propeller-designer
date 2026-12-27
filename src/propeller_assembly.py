@@ -13,11 +13,12 @@ from .blade_loft import DEFAULT_FRAMEWORK, check, loft
 from .blade_sections import NAMES, ROOT
 
 
-def assemble(blade):
+def assemble(blade, single=None):
     diameter = blade["design"]["diameter_mm"]
     if not math.isfinite(diameter) or diameter <= 0:
         raise ValueError("Diameter must be finite and positive")
-    single = loft(blade)
+    if single is None:
+        single = loft(blade)
     hub_radius = 0.105 * diameter
     # Cover the full curved root, with an axial margin at both ends.
     root_edges = [cq.Edge.makeSpline([cq.Vector(*p) for p in blade["stations"][0][side]])
@@ -27,19 +28,21 @@ def assemble(blade):
     z_max = root_box.zmax + 0.02 * diameter
     hub = cq.Solid.makeCylinder(hub_radius, z_max-z_min,
                                cq.Vector(0, 0, z_min), cq.Vector(0, 0, 1))
+    count = blade.get("blades", 4)
+    angles = [360*i/count for i in range(count)]
     blades = [single.rotate((0, 0, 0), (0, 0, 1), angle)
-              for angle in (0, 90, 180, 270)]
+              for angle in angles]
     overlaps = [part.intersect(hub).Volume() for part in blades]
     if any(volume <= 0 for volume in overlaps):
         raise ValueError("Every blade must overlap the hub")
     assembly = hub.fuse(*blades).clean()
     check(assembly)
     bounds = assembly.BoundingBox()
-    for span in (bounds.xlen, bounds.ylen):
-        if not math.isclose(span, diameter, rel_tol=1e-4):
-            raise ValueError("Assembled diameter differs from the selected design")
+    if count == 4 and not all(math.isclose(span, diameter, rel_tol=1e-4)
+                              for span in (bounds.xlen, bounds.ylen)):
+        raise ValueError("Assembled diameter differs from the selected design")
     return assembly, dict(
-        blade_count=4, blade_angles_deg=[0, 90, 180, 270], shaft_axis="Z",
+        blade_count=count, blade_angles_deg=angles, shaft_axis="Z",
         hub_diameter_mm=2*hub_radius, hub_z_min_mm=z_min, hub_z_max_mm=z_max,
         hub_length_mm=z_max-z_min, blade_hub_overlap_mm3=overlaps,
         diameter_x_mm=bounds.xlen, diameter_y_mm=bounds.ylen,
