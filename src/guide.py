@@ -202,18 +202,9 @@ def cad(path, case):
         subprocess.run([str(python), "-m", "pip", "install", "-r", "requirements-cad.txt"],
                        cwd=ROOT, check=True)
     console.print("Building and checking your selected geometry. This can take a few minutes.")
-    destination = ROOT/"results/cad/candidates"/path.stem
     command = [str(python), "-u", "-m", "src.candidate_cad", "--case", str(path), *options]
-    with subprocess.Popen(command, cwd=ROOT, stdout=subprocess.PIPE, text=True) as process:
-        for line in process.stdout:
-            print(line, end="", flush=True)
-            if line.startswith("Verified ") and "design(s): " in line:
-                destination = Path(line.split("design(s): ", 1)[1].strip())
-        status = process.wait()
-    if status:
+    if subprocess.run(command, cwd=ROOT).returncode:
         console.print("CAD export did not complete. See the reason above and choose another design or crossing.")
-        return
-    return destination
 
 
 def studies(path, case):
@@ -281,7 +272,6 @@ def main():
                         "Press Enter for a displayed default. Type back to return or quit to leave.",
                         title="Ferry Propeller Designer", border_style="cyan"))
     path = DEFAULT_CASE
-    latest = ROOT/"results"
     try:
         path = pick_route()
         load_case(path)
@@ -296,22 +286,21 @@ def main():
             console.print(Text(f"\nCrossing  /  {route_name(path)}",style="bold cyan"))
             summary(path, case)
             index = menu("What would you like to do?", ["Find the best propeller", "Generate CAD",
-                         "Explore calculations and studies", "Change crossing", "Browse latest results",
-                         "Browse all project results", "How the project works", "Exit"])
+                         "Explore calculations and studies", "Change crossing", "Browse results",
+                         "How the project works", "Exit"])
             if index == 0:
-                latest = recommend(path, case)
+                recommend(path, case)
             elif index == 1:
-                latest = cad(path, case) or latest
+                cad(path, case)
             elif index == 2:
-                latest = studies(path, case) or latest
+                studies(path, case)
             elif index == 3:
                 new = pick_route()
                 load_case(new)
                 path = new
-                latest = ROOT/"results"
-            elif index in (4,5):
-                browse(latest if index == 4 else ROOT/"results")
-            elif index == 6:
+            elif index == 4:
+                browse(ROOT/"results")
+            elif index == 5:
                 console.print(Panel("1. A crossing gives harbor and cruise speeds and times for a model ferry.\n"
                     "2. Measured hull resistance gives required thrust. Motor limits screen shaft RPM, torque and power.\n"
                     "3. Find the best propeller ranks six families by vessel shaft energy over both legs.\n"

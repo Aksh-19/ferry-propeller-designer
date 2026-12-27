@@ -2,11 +2,11 @@
 
 ## Current result
 
-The pipeline generates four-bladed B4-55 and B4-70 propeller STEP solids from the corresponding selected designs in the Phase 4.7 ranking. Each export contains one valid solid with one closed shell. The Phase 5.6 audit reopens the exports, checks their scale and hub, verifies four equally spaced tips, and compares sampled blade surfaces with the tabulated sections and pitch distribution. Dimensioned views and a machine-readable audit accompany the exports.
+Phase 5.1–5.7 covers six Wageningen families with three, four or five blades. Open Start-Ferry-Designer.cmd, select a crossing and choose **Generate CAD**. Use **Browse results** to open cad → candidates → your crossing → the run folder → designs.
 
-The current default case is `delft372_crossing`. B4-55 is the lower-energy series winner in this case. B4-70 provides the second series design for the CAD comparison. Each export represents that series' route-selected design. The separate cruise-baseline comparison remains in the numerical model.
+The default crossing selected two B4-55 designs at 100.60 and 100.55 mm, both with P/D 1.40. The earlier four-blade comparison below documents B4-55 and B4-70. The harbor-heavy example selected B3-50 at 118.2 mm. All six family winners passed the development STEP audit, and 22 CAD tests passed through 5.7.
 
-This is the consolidated record for submodules 5.1–5.6. Ansys import of the assembled propellers and confirmation of one substituted source ordinate remain pending. The CAD audit establishes consistency with the implemented geometry data. The pending source review limits claims about exact reproduction of the published geometry.
+Ansys import of the assembled propellers and confirmation of one substituted source ordinate remain pending. The CAD audit establishes consistency with the implemented geometry data. The pending source review limits claims about exact reproduction of the published geometry.
 
 ## Environment and conventions
 
@@ -24,6 +24,7 @@ All CAD lengths are in millimetres. The numerical model uses SI units where stat
 | 5.4 Blade loft and closure | `src/blade_loft.py` | `blades/<case>/<series>_blade.step`, `loft.json` |
 | 5.5 Hub and blade pattern | `src/propeller_assembly.py` | `propellers/<case>/<series>_propeller.step`, `assembly.json` |
 | 5.6 Export audit and dimensions | `src/cad_audit.py` | `audit/<case>/audit.json`, `section_checks.csv`, dimensioned PNG views |
+| 5.7 Six-family candidate export | `src/candidate_cad.py` | `candidates/<case>/run-*/designs` |
 
 ### 5.1 — STEP trial
 
@@ -73,7 +74,7 @@ The coordinate tolerance is 0.00002D, approximately 0.002 mm for the current des
 
 The audit stores SHA-256 hashes of the ranking, framework, assembly record, section CSV and both STEP files. It reports a failed status when a run raises an error. The dimensioned views and CSV are refreshed after both designs pass. Read the audit status and hashes when associating a drawing with an export.
 
-## Default-case measurements
+## Original four-blade comparison
 
 | Quantity | B4-55 | B4-70 |
 |---|---|---|
@@ -89,17 +90,7 @@ The audit stores SHA-256 hashes of the ranking, framework, assembly record, sect
 
 Both selected pitch ratios are at the numerical search boundary. The CAD generation preserves those selections. The current numerical ranking and its operating-point constraints remain the source of the design selection.
 
-## Reproduction in PowerShell
-
-For the incremental 5.6 package, run from the existing Windows repository.
-
-```powershell
-Set-Location C:\Projects\ferry-propeller-designer
-Expand-Archive "$env:USERPROFILE\Downloads\Phase5_6_CAD_Audit.zip" -DestinationPath . -Force
-.\.venv-cad\Scripts\python.exe -m src.cad_audit
-.\.venv-cad\Scripts\python.exe -m unittest discover -s cad_tests -v
-explorer .\results\cad\audit\delft372_crossing
-```
+## Reproduce the original four-blade comparison in PowerShell
 
 For a full CAD rebuild from the existing Phase 4.7 ranking, use the following commands in order.
 
@@ -120,45 +111,7 @@ For another generated ranking, pass `--ranking` to the section and twist command
 .\.venv-cad\Scripts\python.exe -m src.cad_audit --ranking results/series/harbor_study/ranking.json
 ```
 
-The normal CAD test suite contains 19 tests after this update. New checks cover STEP surface measurement, mirrored handedness, scale errors, stale design inputs and replacement of a prior passed status after a failed run. Existing tests cover the sleeve, sections, twist, loft and assembly scaling. The 19 tests passed in the development environment. Run the same command locally to verify the Windows installation.
-
-After the audit and tests succeed, apply the status update in the agreed delivery workflow below, then commit the implementation and documentation.
-
-```powershell
-git add -- src/cad_audit.py cad_tests/test_cad_audit.py docs/phase5_cad.md docs/status.md
-git diff --cached --stat
-git commit -m "Complete Phase 5.6 CAD audit and consolidate Phase 5 documentation"
-git push
-git status
-```
-
-## Agreed delivery workflow
-
-Every submodule delivery includes the complete PowerShell extraction and execution commands, verification, an update to docs/status.md, and commit/push commands. CAD uses the direct .venv-cad executable. One collective technical document is written at the end of each main phase. Status is updated at every submodule.
-
-The current docs/status.md remains in the Windows repository. Append the following update once to retain its earlier entries.
-
-```powershell
-Set-Location C:\Projects\ferry-propeller-designer
-
-@'
-
-## Phase 5.5 and 5.6 status update - 2026-12-11
-
-- 5.5 implementation complete. B4-55 and B4-70 each export as one valid, closed solid with a cylindrical hub and four blades.
-- 5.6 implementation complete. STEP audit, section checks, dimensioned views and the collective document docs/phase5_cad.md are delivered.
-- Last verified development check was 19 CAD tests passing and both default-case STEP audits passing. Windows verification follows the local run output.
-- Hub diameter is 0.21D with sharp blade junctions, recorded as a modelling assumption.
-- Pending Phase 5 exit checks are Ansys import confirmation and verification of the provisional r/R = 0.3 section ordinate.
-- Next action is to resolve those exit checks, then agree the additional phases for versatility.
-- Delivery workflow for every submodule includes the full PowerShell commands, verification, docs/status.md update, commit and push. Use .venv-cad/Scripts/python.exe directly for CAD. Keep one collective technical document per main phase.
-'@ | Add-Content -Path .\docs\status.md -Encoding UTF8
-
-$phase5Commit = git rev-parse --short HEAD
-Add-Content -Path .\docs\status.md -Value "- Checkout before this status update $phase5Commit" -Encoding UTF8
-```
-
-## Remaining checks for the Phase 5 exit
+## Remaining verification
 
 | Item | Current evidence | Remaining action |
 |---|---|---|
@@ -171,7 +124,7 @@ For the Ansys check, the measured tip-to-tip diameters should be 100.6 mm and 10
 
 ## Geometry references retained from the implementation
 
-The section source and local transcription rules are recorded in `src/blade_sections.py`. The remote Carlton PDF could not be reopened during the 5.6 review, so its provisional ordinate remains unresolved. [Carlton, Marine Propellers and Propulsion, Table 6.5](https://cembercikutuphanesi.biz.tr/propeller/Marine%20Propellers%20and%20propulsion%20%28CARLTON%29%20.pdf#page=127)
+The section source and local transcription rules are recorded in `src/blade_sections.py`. The provisional ordinate still needs independent confirmation. [Carlton, Marine Propellers and Propulsion, Table 6.5](https://cembercikutuphanesi.biz.tr/propeller/Marine%20Propellers%20and%20propulsion%20%28CARLTON%29%20.pdf#page=127)
 
 The pitch distribution is attributed in `src/blade_twist.py` to the B4 drawing on PDF page 19 of the University of Trieste lecture. [Elica Isolata, Paolo Frandoli](https://moodle2.units.it/pluginfile.php/502431/mod_resource/content/0/cap_06%20Elica%20isolata.pdf#page=19)
 

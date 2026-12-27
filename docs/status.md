@@ -172,3 +172,10 @@ Phase 5.3 now exports a framework and a shaded STEP preview together for B4-55 a
 - Custom crossings can be saved and reopened. Numerical work uses .venv and CAD uses .venv-cad.
 - Development verification: 42 tests passed. A custom harbor-heavy crossing selected B3-50 and produced an audited STEP.
 - Phase 5 CAD implementation is complete through 5.7. Ansys import and the provisional blade-section ordinate remain open.
+
+## Terminal interface refinement
+
+- Simplified the main menu to seven options.
+- Consolidated results navigation into Browse results.
+- Finalized collective Phase 5 documentation covering 5.1 through 5.7.
+- Phase 6 awaits Ansys access.
