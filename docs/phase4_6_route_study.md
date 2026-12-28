@@ -1,10 +1,10 @@
 # Phase 4.6 | When does route weighting change the design?
 
-Run `python -m src.route_study` and inspect results/route_study/study.csv.
+Run `python -m src.route_study` and inspect `results/route_study/study.csv`.
 Replay the illustrative example with `python -m src.designer --case examples/harbor_study.json`.
 The original crossing stays unchanged.
 
-Use all six measured speeds from data/delft372_series5a_resistance.csv with
+Use all six measured speeds from `data/delft372_series5a_resistance.csv` with
 the default Delft 372 propulsion assumptions. Each slower/faster pair is a
 mathematical load comparison. No claim that high speeds are suitable in port.
 Preserve the two leg lengths (91.674 and 272.244 m) for fixed-distance runs.
@@ -29,5 +29,8 @@ the original cap. Both pitch ratios and the cruise diameter hit search bounds.
 The tiny modeled difference is unresolved physically given hull interaction,
 scale effects and assumed motor limits. Keep the default as the reference.
 
-35 tests passed in development. Verify Windows clone and tag the numerical
-milestone if pending. Next is Phase 5.1 STEP compatibility.
+This study holds the family at B4-70. The [family comparison](phase4_7_series.md) changes a separate design variable.
+
+---
+
+[Project overview](../README.md) · [Documentation index](status.md) · [Terminal guide](terminal.md)

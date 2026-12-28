@@ -1,20 +1,44 @@
-# Phase 5 — Propeller CAD generation and verification
+# Phase 5 | Propeller CAD and STEP verification
 
-## Current result
+The [guided terminal](terminal.md) generates a propeller from any of the six supported families. Choose **Generate CAD** for the active crossing. The default exports the winner alone. The optional runner-up is the next individual design in the energy ranking and may belong to the same family.
 
-Phase 5.1–5.7 covers six Wageningen families with three, four or five blades. Open Start-Ferry-Designer.cmd, select a crossing and choose **Generate CAD**. Use **Browse results** to open cad → candidates → your crossing → the run folder → designs.
+![Three, four and five blade propellers rendered from the generated STEP files](assets/families.png)
 
-The default crossing selected two B4-55 designs at 100.60 and 100.55 mm, both with P/D 1.40. The earlier four-blade comparison below documents B4-55 and B4-70. The harbor-heavy example selected B3-50 at 118.2 mm. All six family winners passed the development STEP audit, and 22 CAD tests passed through 5.7.
+## 5.7 · Candidate export
 
-Ansys import of the assembled propellers and confirmation of one substituted source ordinate remain pending. The CAD audit establishes consistency with the implemented geometry data. The pending source review limits claims about exact reproduction of the published geometry.
+Use `src.candidate_cad` as the CAD entry point for new cases. It reads the route case, runs the existing Phase 4.7 search across B3-50, B3-65, B4-55, B4-70, B5-60 and B5-75, and retains feasible individuals across the sampled diameter and pitch combinations. The original Phase 5.1–5.6 commands below reproduce the historical B4 comparison.
+
+With no selection flags the direct command exports the two lowest-energy sampled designs, or one when only one feasible candidate exists. Rank counts individual geometries, so both can belong to the same family. Ties use blade count, area ratio, diameter and pitch as secondary ordering keys. A no-feasible result ends with an explanatory message. An explicit design inside the case diameter envelope and P/D interval 0.6–1.4 is evaluated directly on every leg, even if it fell between the search samples.
+
+From the project root, run one of these commands depending on which exports you want.
+
+```powershell
+.\.venv-cad\Scripts\python.exe -m src.candidate_cad
+.\.venv-cad\Scripts\python.exe -m src.candidate_cad --rank 3
+.\.venv-cad\Scripts\python.exe -m src.candidate_cad --family-bests
+.\.venv-cad\Scripts\python.exe -m src.candidate_cad --design B5-60 98.9 1.4
+.\.venv-cad\Scripts\python.exe -m src.candidate_cad --case examples/harbor_study.json --rank 1
+```
+
+Each successful run publishes a fresh folder inside `results/cad/candidates/<case>`. Its selection record contains the input operating conditions, family, diameter, pitch, energy and leg results. Each design has flat section coordinates, twisted station coordinates and wires, a single-blade STEP, a full propeller STEP, dimensions and the reopened STEP audit. This command generates from the case directly and works without a previously exported ranking or companion family.
+
+**Geometry.** The generator uses the three-bladed outline, generator location and maximum-thickness location for B3. B4 and B5 use the shared four-to-seven-blade outline. At each station thickness follows t/D = Aᵣ − ZBᵣ. B3 and B5 have constant face pitch. B4 retains its reduced root pitch. The Z blades are spaced at 360°/Z. For odd Z the measured diameter is twice the tip radius about the shaft. Bounding-box spans can be smaller than the swept diameter. The audit checks each expected tip and samples ten surface points for each of four stations on each blade. Geometry source: Carlton, Table 6.5, [Geometry of the Wageningen B-Screw Series](https://www.sciencedirect.com/topics/engineering/propeller-series).
+
+The assumed cylindrical hub, root junction, sharp edges, point tip and provisional section ordinate in the earlier Phase 5 record still apply. CAD coverage applies to the six families offered by this optimizer. The planned Fluent comparison can use the existing selected propellers.
+
+For the [5% reserve example](phase4_9_engineering.md), choose **Enter family, diameter and pitch** and enter **B4-55**, **96.5 mm**, **1.4**. The exporter evaluates the specified design against the active case. It does not read a separate engineering report.
+
+## Reference build · 5.1–5.6
+
+The original pair consists of the best B4-55 and best B4-70 for the Delft example. The measurements and four-blade construction below describe that pair. The candidate exporter generalises this construction to three and five blades.
 
 ## Environment and conventions
 
-The Windows repository is `C:\Projects\ferry-propeller-designer`. Numerical work uses `.venv`, and CAD commands use `.venv-cad\Scripts\python.exe` directly. The tested CAD packages are CadQuery 2.6.1, cadquery-ocp 7.8.1.1.post1 and Rich 13.9.4, as pinned in `requirements-cad.txt`. The dimensioned views use NumPy and Matplotlib, which are available through the CAD dependency stack.
+Numerical work uses `.venv`, and CAD commands use `.venv-cad\Scripts\python.exe` directly. The tested CAD packages are CadQuery 2.6.1, cadquery-ocp 7.8.1.1.post1 and Rich 13.9.4, as pinned in `requirements-cad.txt`. The dimensioned views use NumPy and Matplotlib, which are available through the CAD dependency stack.
 
 All CAD lengths are in millimetres. The numerical model uses SI units where stated in its inputs and results. The shaft lies on Z, with +Z forward. Positive theta runs from +X toward +Y. The leading edge leads in positive theta. Positive pitch gives positive axial advance per positive revolution. A 15-degree aft rake places the generator at `z = -r tan(15°)`.
 
-## Submodules and files
+### Files for the reference build
 
 | Submodule | Implementation | Output under `results/cad` |
 |---|---|---|
@@ -24,7 +48,6 @@ All CAD lengths are in millimetres. The numerical model uses SI units where stat
 | 5.4 Blade loft and closure | `src/blade_loft.py` | `blades/<case>/<series>_blade.step`, `loft.json` |
 | 5.5 Hub and blade pattern | `src/propeller_assembly.py` | `propellers/<case>/<series>_propeller.step`, `assembly.json` |
 | 5.6 Export audit and dimensions | `src/cad_audit.py` | `audit/<case>/audit.json`, `section_checks.csv`, dimensioned PNG views |
-| 5.7 Six-family candidate export | `src/candidate_cad.py` | `candidates/<case>/run-*/designs` |
 
 ### 5.1 — STEP trial
 
@@ -74,7 +97,7 @@ The coordinate tolerance is 0.00002D, approximately 0.002 mm for the current des
 
 The audit stores SHA-256 hashes of the ranking, framework, assembly record, section CSV and both STEP files. It reports a failed status when a run raises an error. The dimensioned views and CSV are refreshed after both designs pass. Read the audit status and hashes when associating a drawing with an export.
 
-## Original four-blade comparison
+## Default-case measurements
 
 | Quantity | B4-55 | B4-70 |
 |---|---|---|
@@ -90,12 +113,14 @@ The audit stores SHA-256 hashes of the ranking, framework, assembly record, sect
 
 Both selected pitch ratios are at the numerical search boundary. The CAD generation preserves those selections. The current numerical ranking and its operating-point constraints remain the source of the design selection.
 
-## Reproduce the original four-blade comparison in PowerShell
+![Dimensioned B4-55 drawing from the candidate audit](assets/b4-55.png)
 
-For a full CAD rebuild from the existing Phase 4.7 ranking, use the following commands in order.
+## Reproduce the original pair
+
+From the project root with both environments installed, regenerate the ranking before building the reference pair.
 
 ```powershell
-Set-Location C:\Projects\ferry-propeller-designer
+.\.venv\Scripts\python.exe -m src.series
 .\.venv-cad\Scripts\python.exe -m src.cad_check
 .\.venv-cad\Scripts\python.exe -m src.blade_sections
 .\.venv-cad\Scripts\python.exe -m src.blade_twist
@@ -111,41 +136,18 @@ For another generated ranking, pass `--ranking` to the section and twist command
 .\.venv-cad\Scripts\python.exe -m src.cad_audit --ranking results/series/harbor_study/ranking.json
 ```
 
-## Remaining verification
+## Limits and deferred Ansys comparison
 
-| Item | Current evidence | Remaining action |
-|---|---|---|
-| STEP geometry and dimensions | Both default-case exports passed the audit | Reproduce on the Windows CAD environment |
-| Ansys import | No assembled-propeller import confirmation is recorded | Open each assembled STEP, confirm one solid body and the millimetre scale |
-| Source ordinate | Existing substitution documented above | Verify the r/R = 0.3 value against the source table and regenerate if it changes |
-| CFD suitability | Hub, root, tip and edge approximations recorded | Assess them during geometry preparation and meshing |
+The audit verifies agreement with the implemented geometry. The provisional section value at r/R = 0.3 needs source confirmation before small CFD differences can be interpreted. The hub, root joint, edges and tip are simplified.
 
 For the Ansys check, the measured tip-to-tip diameters should be 100.6 mm and 100.2 mm, equivalent to 0.1006 m and 0.1002 m. Inspect the blade roots and tips after import. Record the Ansys version, observed units, body count and measurements in this document when the check has been performed. The automated audit currently leaves `ansys_import` as `pending`.
 
 ## Geometry references retained from the implementation
 
-The section source and local transcription rules are recorded in `src/blade_sections.py`. The provisional ordinate still needs independent confirmation. [Carlton, Marine Propellers and Propulsion, Table 6.5](https://cembercikutuphanesi.biz.tr/propeller/Marine%20Propellers%20and%20propulsion%20%28CARLTON%29%20.pdf#page=127)
+The section source and local transcription rules are recorded in `src/blade_sections.py`. [Carlton, Marine Propellers and Propulsion, Table 6.5](https://cembercikutuphanesi.biz.tr/propeller/Marine%20Propellers%20and%20propulsion%20%28CARLTON%29%20.pdf#page=127)
 
 The pitch distribution is attributed in `src/blade_twist.py` to the B4 drawing on PDF page 19 of the University of Trieste lecture. [Elica Isolata, Paolo Frandoli](https://moodle2.units.it/pluginfile.php/502431/mod_resource/content/0/cap_06%20Elica%20isolata.pdf#page=19)
 
-## 5.7 — Export any feasible candidate from the six-family search
+---
 
-Use `src.candidate_cad` as the CAD entry point for new cases. It reads the route case, runs the existing Phase 4.7 search across B3-50, B3-65, B4-55, B4-70, B5-60 and B5-75, and retains feasible individuals across the sampled diameter and pitch combinations. The original Phase 5.1–5.6 commands above reproduce the historical B4 comparison.
-
-With no selection flags it exports the two lowest-energy sampled designs, or one when only one feasible candidate exists. Rank counts individual geometries, so both can belong to the same family. Ties use blade count, area ratio, diameter and pitch as secondary ordering keys. A no-feasible result ends with an explanatory message. An explicit design inside the case diameter envelope and P/D interval 0.6–1.4 is evaluated directly on every leg, even if it fell between the search samples.
-
-From the project root, run one of these commands depending on which exports you want.
-
-~~~powershell
-.\.venv-cad\Scripts\python.exe -m src.candidate_cad
-.\.venv-cad\Scripts\python.exe -m src.candidate_cad --rank 3
-.\.venv-cad\Scripts\python.exe -m src.candidate_cad --family-bests
-.\.venv-cad\Scripts\python.exe -m src.candidate_cad --design B5-60 98.9 1.4
-.\.venv-cad\Scripts\python.exe -m src.candidate_cad --case examples/harbor_study.json --rank 1
-~~~
-
-Each successful run publishes a fresh folder inside `results/cad/candidates/<case>`. Its selection record contains the input operating conditions, family, diameter, pitch, energy and leg results. Each design has flat section coordinates, twisted station coordinates and wires, a single-blade STEP, a full propeller STEP, dimensions and the reopened STEP audit. This command generates from the case directly and works without a previously exported ranking or companion family.
-
-**Geometry.** The generator uses the three-bladed outline, generator location and maximum-thickness location for B3. B4 and B5 use the shared four-to-seven-blade outline. At each station thickness follows t/D = Aᵣ − ZBᵣ. B3 and B5 have constant face pitch. B4 retains its reduced root pitch. The Z blades are spaced at 360°/Z. For odd Z the measured diameter is twice the tip radius about the shaft. Bounding-box spans can be smaller than the swept diameter. The audit checks each expected tip and samples ten surface points for each of four stations on each blade. Geometry source: Carlton, Table 6.5, [Geometry of the Wageningen B-Screw Series](https://www.sciencedirect.com/topics/engineering/propeller-series).
-
-The assumed cylindrical hub, root junction, sharp edges, point tip and provisional section ordinate in the earlier Phase 5 record still apply. CAD coverage applies to the six families offered by this optimizer. The planned Fluent comparison can use the existing selected propellers.
+[Project overview](../README.md) · [Documentation index](status.md) · [Terminal guide](terminal.md)

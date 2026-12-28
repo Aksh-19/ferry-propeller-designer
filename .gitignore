@@ -243,3 +243,4 @@ results/series/
 # CAD environment and generated geometry
 .venv-cad/
 results/cad/
+/results/engineering/

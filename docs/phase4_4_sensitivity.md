@@ -1,17 +1,17 @@
 # Phase 4.4 | Fixed propeller sensitivity
 
 Run with the Phase 4.3 environment using `python -m src.sensitivity`.
-Recreate results/sensitivity/scenarios.csv (one row per leg and design)
+Recreate `results/sensitivity/scenarios.csv` (one row per leg and design)
 and torque.png. The CSV repeats vessel crossing Wh on both leg rows.
 Do not sum that column. RPM, torque, power and margins are per shaft.
 
 ## Basis
 
-Use examples/delft372_crossing.json, examples/delft372_propulsion.json and
-data/delft372_series5a_resistance.csv through src.match_route. No new measurements.
+Use `examples/delft372_crossing.json`, `examples/delft372_propulsion.json` and
+`data/delft372_series5a_resistance.csv` through src.match_route. No new measurements.
 Keep the two Phase 4.3 B4-70 designs fixed at P/D 1.4. Re-solve RPM for required
 thrust on each leg. Rank feasible trips by total shaft Wh. A failed check
-excludes the trip. Neither means both shortlisted designs fail.
+excludes the trip. The label `Neither` means both shortlisted designs fail.
 
 Change one input at a time. The cruise drag sweep around 11.7 N probes small
 errors and brackets overload. Wake and deduction independently span zero
@@ -27,16 +27,16 @@ These are diagnostic scenarios with no assigned probabilities.
 |---|---:|---:|
 | Default | 1.30398 | 1.31665 |
 | Cruise drag -10% | 1.17664 | 1.18584 |
-| Cruise drag +1% | torque_Nm | 1.32991 |
-| Cruise drag +5% | torque_Nm | 1.38326 |
-| Cruise drag +10% | torque_Nm | torque_Nm |
-| Wake 0.00 | torque_Nm | 1.37409 |
+| Cruise drag +1% | Torque exceeded | 1.32991 |
+| Cruise drag +5% | Torque exceeded | 1.38326 |
+| Cruise drag +10% | Torque exceeded | Torque exceeded |
+| Wake 0.00 | Torque exceeded | 1.37409 |
 | Wake 0.10 | 1.24633 | 1.26099 |
 | Deduction 0.00 | 1.23441 | 1.24519 |
-| Deduction 0.10 | torque_Nm | 1.39705 |
-| Torque cap -5% | torque_Nm | 1.31665 |
-| RPM cap 1200 | 1.30398 | rpm |
-| Power cap 18 W | 1.30398 | power_W |
+| Deduction 0.10 | Torque exceeded | 1.39705 |
+| Torque cap -5% | Torque exceeded | 1.31665 |
+| RPM cap 1200 | 1.30398 | RPM exceeded |
+| Power cap 18 W | 1.30398 | Power exceeded |
 | Harbor 150 s | 0.57607 | 0.57952 |
 | Cruise 150 s | 1.54661 | 1.56236 |
 
@@ -46,7 +46,10 @@ These values describe model behavior. Their precision exceeds the physical
 evidence. The smaller design offers more torque reserve at a 0.97% default
 energy cost, with less speed and power reserve. Keep both for comparison.
 
-28 tests passed in development including five sensitivity tests. Windows
-verification pending. Unknowns include low Reynolds effects, hull interaction,
-actual motor curves and combined disturbances. Phase 4.5 should package the
-full search and report shortlist failures separately from full-grid failures.
+![Torque margin for the two fixed B4-70 designs](assets/torque.png)
+
+Low Reynolds numbers, the assumed hull interaction and real motor curves limit the interpretation. [Phase 4.9](phase4_9_engineering.md) applies a chosen reserve during the six-family search.
+
+---
+
+[Project overview](../README.md) · [Documentation index](status.md) · [Terminal guide](terminal.md)

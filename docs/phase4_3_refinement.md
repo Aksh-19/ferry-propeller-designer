@@ -2,11 +2,13 @@
 
 Run from the repository root with Python 3.11 after Phase 4.2.
 
-    python -m pip install -r requirements-refine.txt
-    python -m src.refine
-    python -m unittest discover -s tests -v
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-refine.txt
+.\.venv\Scripts\python.exe -m src.refine
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
 
-The command generates results/refinement/energy.png, designs.csv and convergence.csv.
+The command generates `results/refinement/energy.png`, designs.csv and convergence.csv.
 Use --case PATH and --out DIRECTORY for separate runs. The map uses the final
 uniform grid on the left and all near-best samples on the right. Lines show
 individual motor limits and can extend into areas excluded by other checks.
@@ -36,13 +38,10 @@ At P/D 1.4, 100.25 mm fails cruise torque. Of 307 samples within 1% of
 minimum energy, 94.5 mm at 1.4 has the most minimum torque reserve across
 legs (6.91%, 1.316652 Wh). Sampling density varies. Counts are not probabilities.
 
-## Verification and handoff
+## Interpretation
 
-23 unittest checks passed in the development environment including four
-refinement tests. Default Rich report, CSVs and PNG generated successfully.
-The energy estimate changed little, but pitch remains at the search ceiling.
-The sampled minimum is not proof of a continuous optimum. Model-scale Reynolds
-effects, resistance, wake, thrust deduction and assumed motor limits remain
-uncertain. Phase 4.4 should hold each candidate fixed, perturb these inputs
-one at a time and re-match RPM to compare failures and energy. Start with
-cruise resistance for 100.2 and 94.5 mm. No hardware selection yet.
+Pitch reaches the search ceiling. The sampled minimum does not establish a continuous optimum. The [sensitivity study](phase4_4_sensitivity.md) compares 100.2 and 94.5 mm under changing loads and motor caps.
+
+---
+
+[Project overview](../README.md) · [Documentation index](status.md) · [Terminal guide](terminal.md)
