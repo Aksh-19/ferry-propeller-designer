@@ -179,3 +179,20 @@ Phase 5.3 now exports a framework and a shaded STEP preview together for B4-55 a
 - Consolidated results navigation into Browse results.
 - Finalized collective Phase 5 documentation covering 5.1 through 5.7.
 - Phase 6 awaits Ansys access.
+
+## Phase 4.9 — Engineering feasibility constraints
+
+Status: Implemented
+
+- Added optional engineering feasibility screening across all six propeller families.
+- Added minimum RPM, torque and power reserve constraints.
+- Added rotational tip speed and optional hull clearance limits.
+- Added disc loading, expanded blade area loading and optional cavitation number calculations.
+- Integrated the study into Explore calculations and studies.
+- Preserved the original optimisation and CAD workflows.
+- Delft 372 example with 5% motor reserve selects B4-55,
+  D = 96.5 mm, P/D = 1.4, with a 0.6492% shaft energy penalty.
+- Structural strength and cavitation inception remain unverified.
+- Phase 4.8 remains deferred.
+- Phases 6 and 7 remain pending ANSYS access.
+

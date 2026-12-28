@@ -210,7 +210,11 @@ def cad(path, case):
 def studies(path, case):
     index = menu("Explore calculations and studies", ["Compare route and cruise choices (B4-70, this crossing)",
                  "Check one propeller against the motor (B4-70, this crossing)", "Open-water calculator (B4-70)",
-                 "Sensitivity to inputs (reference study)", "Compare operating profiles (reference study)"])
+                 "Sensitivity to inputs (reference study)", "Compare operating profiles (reference study)",
+                 "Engineering feasibility (this crossing)"])
+    if index == 5:
+        from .engineering import interactive
+        return interactive(path, case, console, number, menu)
     if index == 0:
         from .designer import run, display
         out = ROOT/"results/designer"/path.stem
@@ -304,7 +308,7 @@ def main():
                 console.print(Panel("1. A crossing gives harbor and cruise speeds and times for a model ferry.\n"
                     "2. Measured hull resistance gives required thrust. Motor limits screen shaft RPM, torque and power.\n"
                     "3. Find the best propeller ranks six families by vessel shaft energy over both legs.\n"
-                    "4. Explore compares the B4-70 route and cruise designs or runs the reference studies.\n"
+                    "4. Explore runs calculations, reference studies and optional engineering checks.\n"
                     "5. Generate CAD builds sections, blades, an assembled STEP and a dimensioned audit.\n"
                     "6. Fluent comparison is pending Ansys access.",title="From route to propeller"))
             else:

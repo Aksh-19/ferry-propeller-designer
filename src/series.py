@@ -53,7 +53,7 @@ def evaluate(case,terms,d,p):
     return energy,records
 
 
-def search(case,key,terms,collect=None):
+def search(case,key,terms,collect=None,screen=None,reference_grid=None):
     # Lattice indices preserve both endpoints and eliminate duplicate samples.
     low,high = min(case["diameters"]),max(case["diameters"])
     if low>=high:
@@ -63,20 +63,33 @@ def search(case,key,terms,collect=None):
     passed = 0
     x = y = 0
     for radius,step in ((800,10),(20,5),(10,1)):
-        points = sorted({(i,j) for i in range(max(0,x-radius),min(800,x+radius)+1,step)
-                         for j in range(max(0,y-radius),min(800,y+radius)+1,step)}-samples)
+        points = {(i,j) for i in range(max(0,x-radius),min(800,x+radius)+1,step)
+                         for j in range(max(0,y-radius),min(800,y+radius)+1,step)}
+        # The engineering run also considers every point of the original run.
+        if reference_grid is not None:
+            if screen is None:
+                reference_grid[step] = points
+            else:
+                if best is None and step != 10:
+                    points = set()
+                points = points | reference_grid.get(step, set())
+        points = sorted(points - samples)
+        if not points:
+            continue
         samples.update(points)
         u,v = np.array(points).T
         d = low+(high-low)*u/800
         p = (600+v)/1000
         energy,legs = evaluate(case,terms,d,p)
+        if screen is not None:
+            energy = np.where(screen(d, legs), energy, np.inf)
         if collect is not None:
             for j in np.flatnonzero(np.isfinite(energy)):
                 collect((float(energy[j]), key, float(d[j]*1000), float(p[j])))
         passed += int(np.isfinite(energy).sum())
         i = int(energy.argmin())
         if not np.isfinite(energy[i]):
-            if best is None:
+            if best is None and not (screen is not None and reference_grid):
                 break
             continue
         if best is None or energy[i]<best["total_Wh"]:
